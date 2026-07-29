@@ -1,0 +1,541 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Sniglet&display=swap");
+
+:root {
+  --pink: #f8b6c2;
+  --light-pink: #ffdce3;
+  --cream: #fff7ef;
+  --coral: #df6464;
+  --soft-red: #ef8a8a;
+  --dark: #241b1b;
+  --brown: #6f4646;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  background: var(--light-pink);
+  color: var(--dark);
+}
+
+button,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 56px 24px 80px;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.45), transparent 28%),
+    linear-gradient(135deg, var(--pink), var(--light-pink));
+}
+
+/* HERO */
+
+.hero {
+  width: min(1050px, 92vw);
+  margin: 0 auto 30px;
+  padding: 46px 34px 42px;
+  text-align: center;
+  background: var(--cream);
+  border: 5px solid var(--coral);
+  border-radius: 44px;
+  box-shadow: 0 16px 36px rgba(206, 110, 123, 0.28);
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 4px dashed rgba(223, 100, 100, 0.45);
+  border-radius: 34px;
+  pointer-events: none;
+}
+
+.heroBrand {
+  width: fit-content;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.brandLogo {
+  width: 115px;
+  height: auto;
+  display: block;
+}
+
+.heroBrand span {
+  font-family: "Sniglet", system-ui, sans-serif;
+  font-size: 1.6rem;
+  color: var(--coral);
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-family: "Sniglet", system-ui, sans-serif;
+  font-size: clamp(2.9rem, 6vw, 4.5rem);
+  line-height: 1;
+  color: var(--dark);
+  position: relative;
+  z-index: 1;
+}
+
+.subtitle {
+  max-width: 590px;
+  margin: 20px auto 24px;
+  font-size: 1.16rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--dark);
+  position: relative;
+  z-index: 1;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 0.98rem;
+  color: var(--brown);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.primaryButton {
+  border: none;
+  background: var(--coral);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(199, 91, 91, 0.38);
+  position: relative;
+  z-index: 1;
+}
+
+.primaryButton:hover {
+  transform: translateY(-1px);
+}
+
+/* FILTROS */
+
+.filters {
+  width: min(980px, 100%);
+  margin: 0 auto 30px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filters button {
+  border: 2px solid var(--coral);
+  background: var(--cream);
+  color: var(--coral);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: var(--coral);
+  color: white;
+}
+
+/* PREGUNTAS */
+
+.questionsGrid {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.questionCard {
+  min-height: 190px;
+  padding: 26px;
+  background: var(--cream);
+  border: 4px solid var(--soft-red);
+  border-radius: 36px;
+  box-shadow: 0 12px 24px rgba(206, 110, 123, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.questionCard span {
+  display: inline-block;
+  margin-bottom: 16px;
+  background: #ffd3dd;
+  color: var(--coral);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.questionCard p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* MODAL */
+
+.modalBackground {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 27, 27, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  z-index: 9999;
+}
+
+.questionForm {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  background: var(--cream);
+  border: 5px solid var(--coral);
+  border-radius: 34px;
+  padding: 34px 30px 30px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+}
+
+.questionForm h2 {
+  margin: 0 0 14px;
+  font-family: "Sniglet", system-ui, sans-serif;
+  font-size: 2.4rem;
+  text-align: center;
+  color: var(--dark);
+}
+
+.questionForm p {
+  margin: 0 auto 24px;
+  max-width: 440px;
+  text-align: center;
+  color: var(--brown);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.questionForm label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 900;
+  color: var(--dark);
+  text-align: left;
+}
+
+.questionForm select,
+.questionForm textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  border: 2px solid var(--soft-red);
+  border-radius: 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: white;
+  color: var(--dark);
+  outline: none;
+}
+
+.questionForm select:focus,
+.questionForm textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px rgba(222, 100, 100, 0.18);
+}
+
+.questionForm option {
+  color: var(--dark);
+  background: white;
+}
+
+.questionForm textarea::placeholder {
+  color: #b88989;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--coral);
+  font-weight: 900;
+}
+
+.successMessage {
+  width: min(900px, 92vw);
+  margin: 0 auto 22px;
+  padding: 14px 18px;
+  background: var(--cream);
+  border: 2px solid var(--coral);
+  border-radius: 999px;
+  color: var(--brown);
+  text-align: center;
+  font-weight: 800;
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--cream);
+  border: 3px solid var(--soft-red);
+  border-radius: 28px;
+  padding: 24px;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.toastMessage {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  width: min(390px, calc(100vw - 32px));
+  padding: 16px 46px 16px 18px;
+  background: #fff7ef;
+  border: 3px solid var(--coral);
+  border-left: 10px solid var(--coral);
+  border-radius: 22px;
+  box-shadow: 
+    0 18px 40px rgba(36, 27, 27, 0.22),
+    0 4px 12px rgba(223, 100, 100, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideToast 0.28s ease;
+}
+
+.toastIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.2rem;
+  flex: 0 0 auto;
+  box-shadow: 0 6px 14px rgba(223, 100, 100, 0.35);
+}
+
+.toastMessage strong {
+  display: block;
+  margin-bottom: 3px;
+  font-family: "Sniglet", system-ui, sans-serif;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+
+.toastMessage p {
+  margin: 0;
+  color: var(--brown);
+  font-weight: 800;
+  line-height: 1.35;
+  font-size: 0.95rem;
+}
+
+.toastCloseButton {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--coral);
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.toastCloseButton:hover {
+  background: rgba(223, 100, 100, 0.12);
+  transform: scale(1.05);
+}
+
+@keyframes slideToast {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reviewBox {
+  width: min(420px, 92vw);
+  margin: 0 auto 26px;
+  padding: 18px 22px;
+  background: var(--cream);
+  border: 4px solid var(--coral);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 12px 28px rgba(206, 110, 123, 0.25);
+}
+
+.reviewBox span {
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  background: var(--coral);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.4rem;
+  flex: 0 0 auto;
+}
+
+.reviewBox p {
+  margin: 0;
+  color: var(--brown);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .page {
+    padding: 28px 14px 60px;
+  }
+
+  .hero {
+    width: 100%;
+    padding: 34px 20px 32px;
+    border-radius: 32px;
+  }
+
+  .hero::after {
+    inset: 12px;
+    border-radius: 24px;
+  }
+
+  .heroBrand {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .brandLogo {
+    width: 95px;
+    height: auto;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .filters {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 0 4px 12px;
+    margin-bottom: 32px;
+    scroll-snap-type: x proximity;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filters {
+    scrollbar-width: none;
+  }
+
+  .filters button {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    scroll-snap-align: center;
+  }
+
+    .toastMessage {
+    top: auto;
+    right: 16px;
+    left: 16px;
+    bottom: 22px;
+    width: auto;
+    border-radius: 24px;
+    animation: slideToastMobile 0.28s ease;
+  }
+
+  @keyframes slideToastMobile {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+}
